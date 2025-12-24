@@ -2,12 +2,15 @@
   "name": "edit-dicom",
   "dependencies": {
     "dicom-parser": "^1.8.21",
-    "fs-extra": "^11.3.2"
+    "fs-extra": "^11.3.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
   },
   "devDependencies": {
     "@types/fs-extra": "^11.0.4",
-    "@types/node": "^25.0.1",
-    "tsx": "^4.21.0",
-    "typescript": "^5.9.3"
+    "@types/node": "^25.0.1"
+  },
+  "scripts": {
+    "start": "tsx index.ts"
   }
 }

@@ -1,0 +1,13 @@
+# Ignore local dependencies
+node_modules
+.yarn/cache
+
+# Ignore git history and config
+.git
+.gitignore
+
+# Ignore local environment files
+.env*
+
+# Ignore documentation
+README.md

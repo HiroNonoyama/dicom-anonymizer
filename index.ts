@@ -54,11 +54,11 @@ async function processFile(inputFilePath: string, outputFilePath: string) {
   const fileName = path.basename(inputFilePath);
   const fileBuffer = fs.readFileSync(inputFilePath);
 
-  // 出力用のバッファをコピーして作成
-  const anonymizedBuffer = Buffer.from(fileBuffer);
-
   try {
     const dataSet = dicomParser.parseDicom(fileBuffer);
+
+    // DICOMファイルなので匿名化処理を実行
+    const anonymizedBuffer = Buffer.from(fileBuffer);
 
     // 匿名化リストにあるタグをループ
     for (const tag of TAGS_TO_ANONYMIZE) {
@@ -90,15 +90,14 @@ async function processFile(inputFilePath: string, outputFilePath: string) {
         }
     });
 
-
     fs.writeFileSync(outputFilePath, anonymizedBuffer);
-    console.log(`[OK] Saved: ${fileName}`);
+    console.log(`[OK] Anonymized: ${fileName}`);
 
   } catch (err) {
-    let msg = "Unknown";
-    if (err instanceof Error) msg = err.message;
-    console.error(`[ERROR] Write Failed: ${fileName} -> ${msg}`);
-    fs.writeFileSync(outputFilePath + "_error.txt", `Error writing DICOM: ${msg}`);
+    // DICOMとしてパースできなかった場合、DICOM以外のファイルとみなす
+    // 元のファイルをそのまま出力ディレクトリにコピーする
+    await fs.copy(inputFilePath, outputFilePath);
+    console.log(`[INFO] Copied (Not a DICOM file): ${fileName}`);
   }
 }
 
